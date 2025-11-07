@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Jewelry Inspection Demo - Shellkode x Titan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Logo Container - Always Visible -->
+    <div class="logo-container">
+        <img src="shellkode.png" alt="Shellkode" class="company-logo Shellkode-logo">
+        <span class="logo-separator">×</span>
+        
+    </div>
+
+    <!-- Step Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-steps">
+            <div class="step active" data-step="1">
+                <div class="step-circle">1</div>
+                <div class="step-label">Setup</div>
+            </div>
+            <div class="step" data-step="2">
+                <div class="step-circle">2</div>
+                <div class="step-label">Capture</div>
+            </div>
+            <div class="step" data-step="3">
+                <div class="step-circle">3</div>
+                <div class="step-label">Process</div>
+            </div>
+            <div class="step" data-step="4">
+                <div class="step-circle">4</div>
+                <div class="step-label">Analyze</div>
+            </div>
+            <div class="step" data-step="5">
+                <div class="step-circle">5</div>
+                <div class="step-label">Results</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <i class="fas fa-gem"></i> Shellkode AI Inspector
+                </h1>
+                <div class="header-info">
+                    <span class="status-indicator online">
+                        <i class="fas fa-circle"></i> System Ready
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Demo Container -->
+        <div class="demo-container">
+            <!-- Step 1: Setup -->
+            <div class="demo-step active" id="step1">
+                <div class="step-content">
+                    <h2 class="step-title">
+                        <i class="fas fa-cog"></i> Step 1: Product Selection
+                    </h2>
+                    <p class="step-description">Select a jewelry category and defect type for inspection</p>
+                    
+                    <div class="setup-grid">
+                        <div class="setup-card">
+                            <h3 class="section-title">
+                                <i class="fas fa-crown"></i> Choose Jewelry Type
+                            </h3>
+                            <div class="jewelry-selector">
+                                <div class="jewelry-option selected" data-type="ring">
+                                    <div class="jewelry-icon">
+                                        <svg viewBox="0 0 100 100" class="jewelry-svg">
+                                            <circle cx="50" cy="50" r="35" fill="none" stroke="url(#goldGradient)" stroke-width="8"/>
+                                            <circle cx="50" cy="30" r="12" fill="url(#diamondGradient)"/>
+                                            <defs>
+                                                <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                    <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                                                    <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+                                                </linearGradient>
+                                                <linearGradient id="diamondGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                    <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                                                    <stop offset="100%" style="stop-color:#e0e0e0;stop-opacity:1" />
+                                                </linearGradient>
+                                            </defs>
+                                        </svg>
+                                    </div>
+                                    <div class="jewelry-label">Ring</div>
+                                    <div class="jewelry-count">250+ models</div>
+                                </div>
+                                
+                                <div class="jewelry-option" data-type="necklace">
+                                    <div class="jewelry-icon">
+                                        <svg viewBox="0 0 100 100" class="jewelry-svg">
+                                            <path d="M 20 30 Q 50 50 80 30" fill="none" stroke="url(#goldGradient)" stroke-width="6" stroke-linecap="round"/>
+                                            <circle cx="50" cy="55" r="8" fill="url(#diamondGradient)"/>
+                                            <circle cx="35" cy="45" r="5" fill="url(#diamondGradient)"/>
+                                            <circle cx="65" cy="45" r="5" fill="url(#diamondGradient)"/>
+                                        </svg>
+                                    </div>
+                                    <div class="jewelry-label">Necklace</div>
+                                    <div class="jewelry-count">180+ models</div>
+                                </div>
+                                
+                                <div class="jewelry-option" data-type="bangle">
+                                    <div class="jewelry-icon">
+                                        <svg viewBox="0 0 100 100" class="jewelry-svg">
+                                            <ellipse cx="50" cy="50" rx="40" ry="25" fill="none" stroke="url(#goldGradient)" stroke-width="8"/>
+                                            <circle cx="50" cy="25" r="6" fill="url(#diamondGradient)"/>
+                                            <circle cx="30" cy="35" r="4" fill="url(#diamondGradient)"/>
+                                            <circle cx="70" cy="35" r="4" fill="url(#diamondGradient)"/>
+                                        </svg>
+                                    </div>
+                                    <div class="jewelry-label">Bangle</div>
+                                    <div class="jewelry-count">150+ models</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="defect-simulator">
+                            <h3 class="section-title">
+                                <i class="fas fa-microscope"></i> Defect Simulation
+                            </h3>
+                            <p class="simulator-desc">Select defect type to demonstrate detection capabilities</p>
+                            <div class="defect-options">
+                                <label class="defect-option">
+                                    <input type="radio" name="defect" value="none" checked>
+                                    <span class="option-card">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span class="option-title">No Defect</span>
+                                        <span class="option-desc">Perfect condition</span>
+                                    </span>
+                                </label>
+                                <label class="defect-option">
+                                    <input type="radio" name="defect" value="prong-open">
+                                    <span class="option-card">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <span class="option-title">Prong Open</span>
+                                        <span class="option-desc">0.8mm gap detected</span>
+                                    </span>
+                                </label>
+                                <label class="defect-option">
+                                    <input type="radio" name="defect" value="stone-missing">
+                                    <span class="option-card">
+                                        <i class="fas fa-times-circle"></i>
+                                        <span class="option-title">Stone Missing</span>
+                                        <span class="option-desc">Critical defect</span>
+                                    </span>
+                                </label>
+                            </div>
+                            
+                            <div class="risk-indicator">
+                                <div class="risk-meter">
+                                    <div class="risk-level low" id="riskLevel">
+                                        <span class="risk-label">Risk Level:</span>
+                                        <span class="risk-value">Low</span>
+                                    </div>
+                                </div>
+                                <div class="potential-loss" id="potentialLoss">
+                                    <i class="fas fa-rupee-sign"></i>
+                                    <span>Potential Loss: ₹0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-next" onclick="nextStep()">
+                        <span>Start Inspection</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Video Capture -->
+            <div class="demo-step" id="step2">
+                <div class="step-content">
+                    <h2 class="step-title">
+                        <i class="fas fa-video"></i> Step 2: 360° Video Capture
+                    </h2>
+                    <p class="step-description">Capturing high-resolution video of the jewelry piece</p>
+                    
+                    <div class="capture-container">
+                        <div class="video-frame">
+                            <div class="rotating-platform">
+                                <div class="jewelry-on-platform" id="jewelryOnPlatform">
+                                    <!-- Dynamic jewelry will be inserted here -->
+                                </div>
+                                <div class="rotation-indicator"></div>
+                            </div>
+                            <div class="camera-indicator">
+                                <i class="fas fa-video"></i> Recording...
+                            </div>
+                            <div class="capture-overlay">
+                                <div class="scan-line"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="capture-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-film"></i>
+                                <div class="stat-content">
+                                    <span class="stat-label">Frames Captured</span>
+                                    <span class="stat-value" id="frameCount">0</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-hdd"></i>
+                                <div class="stat-content">
+                                    <span class="stat-label">Resolution</span>
+                                    <span class="stat-value">2560×1440</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-sync"></i>
+                                <div class="stat-content">
+                                    <span class="stat-label">Rotation</span>
+                                    <span class="stat-value" id="rotationAngle">0°</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <div class="stat-content">
+                                    <span class="stat-label">FPS</span>
+                                    <span class="stat-value">28.11</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-indicator">
+                        <div class="progress-text">Capturing 360° video...</div>
+                        <div class="progress-bar-small">
+                            <div class="progress-fill-small" id="captureProgress"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Frame Processing -->
+            <div class="demo-step" id="step3">
+                <div class="step-content">
+                    <h2 class="step-title">
+                        <i class="fas fa-images"></i> Step 3: Intelligent Frame Selection
+                    </h2>
+                    <p class="step-description">AI selects optimal frames for defect detection</p>
+                    
+                    <div class="frame-grid" id="frameGrid">
+                        <!-- Frames will be dynamically added -->
+                    </div>
+                    
+                    <div class="frame-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-database"></i>
+                            <div class="stat-number">840</div>
+                            <div class="stat-label">Total Frames</div>
+                        </div>
+                        <div class="stat-card highlight">
+                            <i class="fas fa-filter"></i>
+                            <div class="stat-number">50</div>
+                            <div class="stat-label">Selected Frames</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-percentage"></i>
+                            <div class="stat-number">94%</div>
+                            <div class="stat-label">Quality Score</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: AI Analysis -->
+            <div class="demo-step" id="step4">
+                <div class="step-content">
+                    <h2 class="step-title">
+                        <i class="fas fa-brain"></i> Step 4: Multi-Model AI Analysis
+                    </h2>
+                    <p class="step-description">Four specialized AI models analyzing in parallel</p>
+                    
+                    <div class="ai-models">
+                        <div class="model-card" id="modelYolo">
+                            <div class="model-header">
+                                <i class="fas fa-bolt"></i>
+                                <h3>YOLO v8</h3>
+                            </div>
+                            <div class="model-status">Initializing...</div>
+                            <div class="model-progress">
+                                <div class="model-progress-bar"></div>
+                            </div>
+                            <div class="model-result hidden">
+                                <span class="result-label">Detection:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="model-card" id="modelCnn">
+                            <div class="model-header">
+                                <i class="fas fa-network-wired"></i>
+                                <h3>Custom CNN</h3>
+                            </div>
+                            <div class="model-status">Waiting...</div>
+                            <div class="model-progress">
+                                <div class="model-progress-bar"></div>
+                            </div>
+                            <div class="model-result hidden">
+                                <span class="result-label">Pattern:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="model-card" id="modelOpencv">
+                            <div class="model-header">
+                                <i class="fas fa-eye"></i>
+                                <h3>OpenCV</h3>
+                            </div>
+                            <div class="model-status">Waiting...</div>
+                            <div class="model-progress">
+                                <div class="model-progress-bar"></div>
+                            </div>
+                            <div class="model-result hidden">
+                                <span class="result-label">Vision:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="model-card" id="modelPrecision">
+                            <div class="model-header">
+                                <i class="fas fa-ruler-combined"></i>
+                                <h3>Precision AI</h3>
+                            </div>
+                            <div class="model-status">Waiting...</div>
+                            <div class="model-progress">
+                                <div class="model-progress-bar"></div>
+                            </div>
+                            <div class="model-result hidden">
+                                <span class="result-label">Gap:</span>
+                                <span class="result-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ensemble-decision hidden" id="ensembleDecision">
+                        <h3><i class="fas fa-balance-scale"></i> Ensemble Decision</h3>
+                        <div class="decision-content">
+                            <div class="confidence-meter">
+                                <div class="confidence-fill" id="confidenceFill"></div>
+                            </div>
+                            <span class="confidence-text">Confidence: <span id="confidenceValue">0%</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5: Results -->
+            <div class="demo-step" id="step5">
+                <div class="step-content">
+                    <h2 class="step-title">
+                        <i class="fas fa-clipboard-check"></i> Step 5: Inspection Results
+                    </h2>
+                    <p class="step-description">Comprehensive quality inspection report</p>
+                    
+                    <div class="results-container">
+                        <div class="result-header" id="resultHeader">
+                            <!-- Dynamic content -->
+                        </div>
+                        
+                        <div class="result-visualization">
+                            <div class="result-image-container" id="resultVisual">
+                                <!-- Dynamic visual will be inserted here -->
+                            </div>
+                        </div>
+                        
+                        <div class="result-details" id="resultDetails">
+                            <!-- Dynamic content -->
+                        </div>
+                        
+                        <div class="result-metrics">
+                            <div class="metric">
+                                <i class="fas fa-clock"></i>
+                                <div class="metric-value" id="totalTime">0s</div>
+                                <div class="metric-label">Total Time</div>
+                            </div>
+                            <div class="metric">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <div class="metric-value">120x</div>
+                                <div class="metric-label">Faster than Manual</div>
+                            </div>
+                            <div class="metric">
+                                <i class="fas fa-rupee-sign"></i>
+                                <div class="metric-value" id="savingsValue">₹0</div>
+                                <div class="metric-label">Potential Savings</div>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn-primary" onclick="generateReport()">
+                                <i class="fas fa-file-pdf"></i> Generate Report
+                            </button>
+                            <button class="btn-secondary" onclick="restartDemo()">
+                                <i class="fas fa-redo"></i> New Inspection
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
